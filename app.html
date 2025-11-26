@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AppKasir - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/theme.css" />
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar / Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="app-logo">
+            <span class="logo-text">Kewirausahaan HMTK</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-target="tab-dashboard">
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-target="tab-transaksi">
+            <span>Transaksi</span>
+          </button>
+          <button class="nav-item" data-target="tab-produk">
+            <span>Produk</span>
+          </button>
+          <button class="nav-item" data-target="tab-laporan">
+            <span>Laporan</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="theme-toggle">
+            <span>Dark</span>
+            <label class="switch">
+              <input type="checkbox" id="themeToggle" />
+              <span class="slider"></span>
+            </label>
+            <span>Light</span>
+          </div>
+          <button id="logoutBtn" class="btn-ghost">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main">
+        <header class="main-header">
+          <div class="main-header-left">
+            <div class="header-logo-wrap">
+              <img
+                src="./assets/logo_hmtk.png"
+                alt="Logo AppKasir"
+                class="header-logo-img"
+              />
+            </div>
+            <div class="header-text">
+              <h1>Dashboard Kasir</h1>
+              <p id="welcomeText" class="subtitle">Selamat datang,</p>
+            </div>
+          </div>
+        </header>
+
+        <section class="tabs">
+          <!-- TAB: DASHBOARD -->
+          <section id="tab-dashboard" class="tab-panel active">
+            <div class="dashboard-grid">
+              <div class="card stat-card">
+                <div class="stat-card-inner">
+                  <p class="stat-label">Penjualan Hari Ini</p>
+                  <p class="stat-main" id="statTodayTotal">Rp 0</p>
+                  <p class="stat-sub" id="statTodayCount">0 transaksi</p>
+                </div>
+              </div>
+
+              <div class="card stat-card">
+                <div class="stat-card-inner">
+                  <p class="stat-label">Total Omzet</p>
+                  <p class="stat-main" id="statTotalRevenue">Rp 0</p>
+                  <p class="stat-sub">Sejak awal penggunaan</p>
+                </div>
+              </div>
+
+              <div class="card stat-card wide">
+                <div class="stat-card-inner">
+                  <p class="stat-label">Produk Terlaris</p>
+                  <p class="stat-main" id="statBestProduct">-</p>
+                  <p class="stat-sub">Berdasarkan total terjual</p>
+                  <div class="stat-bar-ghost">
+                    <div class="stat-bar-fill"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB: TRANSAKSI -->
+          <section id="tab-transaksi" class="tab-panel">
+            <div class="grid-2">
+              <div class="card">
+                <h2>Input Transaksi</h2>
+                <form id="transactionForm" class="form-grid">
+                  <div class="input-group">
+                    <label for="productSelect">Produk</label>
+                    <select id="productSelect" required>
+                      <!-- Diisi via JS -->
+                    </select>
+                  </div>
+
+                  <div class="input-group">
+                    <label for="quantity">Qty</label>
+                    <input
+                      type="number"
+                      id="quantity"
+                      min="1"
+                      value="1"
+                      required
+                    />
+                  </div>
+
+                  <button type="submit" class="btn-primary full-width">
+                    Tambah ke Keranjang
+                  </button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h2>Keranjang</h2>
+                <div class="table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Produk</th>
+                        <th>Qty</th>
+                        <th>Harga</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="cartTableBody">
+                      <!-- Diisi via JS -->
+                    </tbody>
+                  </table>
+                </div>
+                <div class="cart-footer">
+                  <div class="total">
+                    Total: <span id="cartTotal">Rp 0</span>
+                  </div>
+                  <div class="cart-actions">
+                    <button id="saveTransactionBtn" class="btn-primary">
+                      Simpan Transaksi
+                    </button>
+                    <button id="clearCartBtn" class="btn-ghost">Reset</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB: PRODUK -->
+          <section id="tab-produk" class="tab-panel">
+            <div class="grid-2">
+              <div class="card" id="productFormCard">
+                <h2 id="productFormTitle">Tambah Produk</h2>
+                <form id="productForm" class="form-grid">
+                  <div class="input-group">
+                    <label for="productName">Nama Produk</label>
+                    <input type="text" id="productName" required />
+                  </div>
+                  <div class="input-group">
+                    <label for="productPrice">Harga (Rp)</label>
+                    <input type="number" id="productPrice" min="0" required />
+                  </div>
+                  <div class="input-group">
+                    <label for="productStock">Stok Awal</label>
+                    <input
+                      type="number"
+                      id="productStock"
+                      min="0"
+                      value="0"
+                      required
+                    />
+                  </div>
+                  <div class="input-group">
+                    <label for="productCategory">Kategori</label>
+                    <select id="productCategory">
+                      <option value="Umum">Umum</option>
+                      <option value="Makanan">Makanan</option>
+                      <option value="Minuman">Minuman</option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn-primary full-width">
+                    Simpan Produk
+                  </button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h2>Daftar Produk</h2>
+                <div class="table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nama</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="productTableBody">
+                      <!-- Diisi via JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB: LAPORAN -->
+          <section id="tab-laporan" class="tab-panel">
+            <div class="card">
+              <div class="card-header-row">
+                <h2>Laporan Transaksi</h2>
+                <button id="exportBtn" class="btn-primary">
+                  Export ke Excel
+                </button>
+              </div>
+
+              <div class="filters-row">
+                <div class="input-group">
+                  <label for="filterDate">Filter Tanggal</label>
+                  <input type="date" id="filterDate" />
+                </div>
+                <button id="clearFilterBtn" class="btn-ghost small">
+                  Hapus Filter
+                </button>
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Tanggal</th>
+                      <th>Kasir</th>
+                      <th>Jumlah Item</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportTableBody">
+                    <!-- Diisi via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./js/app-page.js"></script>
+  </body>
+</html>

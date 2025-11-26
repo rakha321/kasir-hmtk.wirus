@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AppKasir - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/theme.css" />
+    <link rel="stylesheet" href="./css/login.css" />
+  </head>
+  <body>
+    <!-- background futuristik -->
+    <div class="login-bg-grid"></div>
+
+    <main class="login-wrapper">
+      <section class="login-card">
+        <!-- LOGO: di dalam card, center, tidak akan terpotong -->
+        <div class="login-logo-wrapper">
+          <img
+            src="./assets/logo_hmtk.png"
+            alt="Logo AppKasir"
+            class="login-logo-img"
+          />
+        </div>
+
+        <div class="login-header">
+          <div class="app-logo centered">
+            <span class="logo-text">KEWIRAUSAHAAN HMTK</span>
+          </div>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <div class="input-group">
+            <label for="username">Username</label>
+            <div class="input-shell">
+              <input
+                type="text"
+                id="username"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <div class="input-shell">
+              <input
+                type="password"
+                id="password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary full-width login-button">
+            Login
+          </button>
+          <p id="loginError" class="error-text" aria-live="polite"></p>
+        </form>
+
+        <footer class="login-footer">
+          <small>Himpunan Mahasiswa Teknik Kimia UPNVY</small>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="./js/login-page.js"></script>
+  </body>
+</html>
